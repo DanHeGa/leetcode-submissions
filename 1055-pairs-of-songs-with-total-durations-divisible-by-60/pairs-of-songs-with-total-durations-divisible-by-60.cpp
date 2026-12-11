@@ -2,7 +2,7 @@ class Solution {
 public:
     int numPairsDivisibleBy60(vector<int>& time) {
         int n = time.size();
-        vector<int> freqs(61, 0);
+        unordered_map<int, int> freqs;
         int ans = 0;
         for (int i = 0; i < n; i++) {
             ans += freqs[(60 - (time[i] % 60)) % 60]; //add what we need to come with a div by 60 number/s
